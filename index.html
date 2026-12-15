@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Academy</title>
+<style>
+:root{--g:#268447;--gb:#268447;--o:#F28C28;--w:#fff;--l:#F2F3F0;--m:#858B85;--d:#292D29;--sh:0 6px 24px rgba(41,45,41,.1);--r:18px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--w:#161a16;--l:#222822;--d:#eef1ee;--m:#a3aaa3;--g:#3fae66;--sh:0 6px 24px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme=dark]{--w:#161a16;--l:#222822;--d:#eef1ee;--m:#a3aaa3;--g:#3fae66;--sh:0 6px 24px rgba(0,0,0,.45);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--w);color:var(--d);line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--w);z-index:60}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:var(--g)}
+h3{font-size:1.25rem;color:var(--g)}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sec{padding:84px 0}.alt{background:var(--l)}
+.eyebrow{display:inline-block;color:var(--o);font-weight:700;letter-spacing:.14em;font-size:.8rem;margin-bottom:12px}
+.bar{display:block;width:64px;height:5px;border-radius:3px;background:var(--o);margin:14px 0 26px}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:linear-gradient(90deg,var(--g),var(--o));z-index:80}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;background:var(--w);box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.nv{display:flex;align-items:center;gap:16px;height:72px}
+.lg{display:flex;align-items:center;gap:10px;font-size:1.15rem;letter-spacing:.04em;margin-right:auto}
+.lg i{font-style:normal;color:var(--g)}
+nav{display:flex;align-items:center;gap:4px}
+nav a.l{padding:8px 12px;border-radius:10px;font-weight:600;font-size:.93rem;transition:.25s}
+nav a.l:hover,nav a.on{color:var(--g);background:var(--l)}
+nav a.on{box-shadow:inset 0 -3px 0 var(--g)}
+.lang{display:flex;border:1.5px solid var(--g);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--d);padding:6px 10px;font-weight:700;cursor:pointer;font-size:.82rem}
+.lang button.on{background:var(--gb);color:#fff}
+#bg{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--d)}
+#bg span{display:block;width:24px;height:3px;background:currentColor;margin:5px auto;border-radius:2px;transition:.3s}
+.btn{display:inline-block;border:2px solid var(--gb);background:var(--gb);color:#fff;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.05em;cursor:pointer;font:inherit;font-weight:700;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(38,132,71,.35)}
+.btn.o{background:var(--o);border-color:var(--o);color:#1d1d1d}
+.btn.o:hover{box-shadow:0 10px 24px rgba(242,140,40,.4)}
+.btn.w{background:#fff;color:#268447}
+.btn.sm{padding:9px 18px;font-size:.85rem}
+.page{animation:pg .5s ease}.page[hidden]{display:none}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.ph{position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,var(--a,#268447),var(--b,#1a5c32));min-height:200px}
+.ph>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}.ph::after{content:"";position:absolute;right:12px;bottom:10px;font-size:.68rem;letter-spacing:.2em;color:rgba(255,255,255,.7);font-weight:700}
+.hero{min-height:calc(100vh - 72px);display:flex;align-items:center;color:#fff;position:relative;--a:#1f6e3b;--b:#0f3a20}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,rgba(242,140,40,.35),transparent 45%),linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45))}
+.hero .wrap{position:relative;padding-top:60px;padding-bottom:110px}
+.hero p.sub{font-size:clamp(1.05rem,2.2vw,1.4rem);max-width:640px;opacity:.95}
+.hero h1 span{color:var(--o)}
+.hero .bt{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero .btn.out{background:#fff;color:#268447}
+.loc{position:absolute;bottom:26px;left:0;right:0;text-align:center;letter-spacing:.25em;font-size:.8rem;font-weight:700;z-index:2}
+.hero .anim{animation:up 1s both}.hero .a2{animation-delay:.25s}.hero .a3{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.two .ph{border-radius:var(--r);min-height:380px;box-shadow:var(--sh)}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--w);border-radius:var(--r);box-shadow:var(--sh);padding:28px;border-top:4px solid var(--g);transition:.35s}
+.alt .card{background:var(--w)}
+.card:hover{transform:translateY(-8px);border-top-color:var(--o);box-shadow:0 18px 40px rgba(38,132,71,.2)}
+.num{width:48px;height:48px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:16px;position:relative}
+.num::after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--o)}
+.mv .card{border-top:0;border-left:4px solid var(--o)}
+.sub2{color:var(--m)}
+.pgh{padding:70px 0 40px;background:var(--l)}
+.ec{padding:0;overflow:hidden}.ec .ph{min-height:170px}.ec div.b{padding:22px}
+.tag{display:inline-block;background:var(--o);color:#1d1d1d;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.1em;margin-bottom:8px}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:16px}
+.mos .t{border-radius:var(--r);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;transition:.4s}
+.mos .t:hover{transform:scale(1.02)}
+.mos .t h3{color:#fff;margin:0 0 4px}.mos .t p{margin:0;font-size:.9rem;opacity:.92}
+.mos .t::before{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.55))}
+.mos .t>:not(svg){position:relative;z-index:2}
+.s2{grid-column:span 2}.r2{grid-row:span 2}
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.flt button{border:1.5px solid var(--g);background:var(--w);color:var(--g);padding:8px 20px;border-radius:999px;font-weight:700;cursor:pointer;transition:.25s}
+.flt button.on,.flt button:hover{background:var(--gb);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
+.gi{border:0;border-radius:14px;cursor:zoom-in;padding:0;transition:.35s;color:#fff;font-weight:700;text-align:left}
+.gi:hover{transform:scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.25);z-index:2}
+.gi span{position:absolute;left:14px;top:12px;z-index:1;font-size:.85rem;background:rgba(0,0,0,.35);padding:2px 10px;border-radius:99px}
+.gi.hide{display:none}.gi.w2{grid-column:span 2}.gi.h2{grid-row:span 2}
+.steps .card{position:relative;padding-top:48px}
+.steps .big{position:absolute;top:10px;right:20px;font-size:3.2rem;font-weight:800;color:var(--o);opacity:.9;line-height:1}
+.cta{text-align:center;margin-top:44px}
+.btn.big{padding:20px 48px;font-size:1.1rem}
+.cn{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
+.ci p{margin:0 0 18px}.ci b{display:block;color:var(--g);font-size:.8rem;letter-spacing:.12em}
+[contenteditable]{border-bottom:1.5px dashed var(--m);outline:0;padding:0 4px;display:inline-block;min-width:150px}
+[contenteditable]:focus{border-color:var(--o)}
+form{background:var(--l);padding:28px;border-radius:var(--r)}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:14px}
+input,textarea{width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--m);border-radius:12px;font:inherit;background:var(--w);color:var(--d)}
+input:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(38,132,71,.2)}
+.er{color:#c0392b;font-size:.8rem;font-weight:500;display:block;min-height:1em}
+#ok{margin-top:14px;padding:12px;border-radius:12px;background:rgba(38,132,71,.15);color:var(--g);font-weight:600}
+#ok[hidden]{display:none}
+footer{background:#14301e;color:#e9efe9;padding:64px 0 24px;margin-top:0}
+footer .grid{grid-template-columns:1.6fr 1fr 1.2fr 1fr}
+footer h4{color:var(--o);letter-spacing:.12em;margin:0 0 14px;font-size:.85rem}
+footer a{display:block;padding:3px 0;opacity:.85}footer a:hover{color:var(--o);opacity:1}
+footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:36px;padding-top:18px;font-size:.85rem;opacity:.7}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--o);color:#1d1d1d;font-size:1.3rem;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:70;box-shadow:var(--sh)}
+#top.show{opacity:1;pointer-events:auto}
+dialog{border:0;border-radius:var(--r);padding:0;max-width:560px;width:calc(100% - 32px);background:var(--w);color:var(--d);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .ph{min-height:160px}dialog .b{padding:26px}
+.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#222;font-size:1.2rem;cursor:pointer;z-index:3}
+#lb{max-width:900px;background:#111;overflow:visible}
+#lb .ph{min-height:min(60vh,520px)}
+#lb .cap{color:#fff;padding:12px 20px;text-align:center}
+.nb{position:absolute;top:50%;width:46px;height:46px;border-radius:50%;border:0;background:var(--o);font-size:1.3rem;cursor:pointer;z-index:3}
+@media(max-width:900px){
+.g3,.g2,.cn,.two{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}
+.mos{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}
+footer .grid{grid-template-columns:1fr 1fr}
+#bg{display:block}
+nav{position:absolute;top:100%;left:0;right:0;background:var(--w);flex-direction:column;align-items:stretch;padding:0 20px;max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;box-shadow:0 12px 20px rgba(0,0,0,.1)}
+nav.open{max-height:80vh;padding:12px 20px 20px}
+nav a.btn{text-align:center;margin-top:8px}
+#bg.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}#bg.open span:nth-child(2){opacity:0}#bg.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.hero .wrap{padding-bottom:130px}
+}
+@media(max-width:520px){.g4,footer .grid{grid-template-columns:1fr}.mos{grid-auto-rows:150px}.s2{grid-column:span 2}.sec{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== Auth: Login / Sign Up / Profile (added) ===== */
+[hidden]{display:none!important}
+.btn.ol{background:transparent;color:var(--g);border-color:var(--g)}
+.btn.ol:hover{background:var(--gb);color:#fff;box-shadow:0 10px 24px rgba(38,132,71,.3)}
+#acct,#member{display:flex;align-items:center;gap:8px}
+#acct{margin-left:4px}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;font-weight:700;font-size:.9rem;transition:.25s}
+.chip:hover{background:var(--l)}
+.chip b{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:34px;height:34px;flex:none;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;position:relative}
+.av::after{content:"";position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--o);border:2px solid var(--w)}
+.av.big{width:64px;height:64px;font-size:1.6rem}
+.auth{max-width:480px;margin:0 auto}
+.auth .card:hover{transform:none;border-top-color:var(--g);box-shadow:var(--sh)}
+.auth form{background:none;padding:0}
+.auth .btn{width:100%}
+.tabs{display:flex;gap:4px;padding:4px;margin-bottom:22px;background:var(--l);border-radius:999px}
+.tabs button{flex:1;border:0;background:none;color:var(--d);padding:10px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.tabs button.on{background:var(--gb);color:#fff}
+.msg{margin-bottom:16px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:.92rem}
+.msg.ok{background:rgba(38,132,71,.15);color:var(--g)}
+.msg.err{background:rgba(192,57,43,.12);color:#c0392b}
+.lk{display:block;margin:16px auto 0;background:none;border:0;padding:0;color:var(--g);font:inherit;font-weight:600;font-size:.9rem;text-decoration:underline;cursor:pointer}
+.note{margin:18px 0 0;font-size:.8rem}
+.pr{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.rows{margin:0 0 24px}
+.rows>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--l)}
+.rows dt{color:var(--m);font-weight:600}.rows dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+@media(max-width:1340px){
+#bg{display:block}
+nav{position:absolute;top:100%;left:0;right:0;background:var(--w);flex-direction:column;align-items:stretch;padding:0 20px;max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;box-shadow:0 12px 20px rgba(0,0,0,.1)}
+nav.open{max-height:80vh;padding:12px max(20px,calc(50% - 570px)) 20px}
+nav a.btn{text-align:center;margin-top:8px}
+#bg.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}#bg.open span:nth-child(2){opacity:0}#bg.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#acct,#member{flex-direction:column;align-items:stretch;margin:0}
+.chip{justify-content:center;margin-top:8px}#lo{margin-top:8px}
+}
+@media(min-width:1341px){header .nv{max-width:1320px}nav a.l{padding:8px 9px}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="wrap nv">
+<a class="lg" href="#home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#268447"/><path d="M12 26c3-9 9-13 17-14-1 9-5 15-14 16z" fill="#fff"/><circle cx="29" cy="11" r="4" fill="#F28C28"/></svg><b>LIGHT <i>ACADEMY</i></b></a>
+<nav id="nav">
+<a class="l" href="#home" data-t>Home</a><a class="l" href="#about" data-t>About Us</a><a class="l" href="#education" data-t>Education</a><a class="l" href="#student-life" data-t>Student Life</a><a class="l" href="#gallery" data-t>Gallery</a><a class="l" href="#admissions" data-t>Admissions</a><a class="l" href="#contacts" data-t>Contacts</a>
+<a class="btn o sm" href="#admissions" data-t>APPLY NOW</a>
+<div id="acct"><a class="btn ol sm" id="guest" href="#auth" data-t>LOGIN / SIGN UP</a>
+<div id="member" hidden><a class="chip" href="#profile" title="Profile"><span class="av" id="av"></span><b id="un"></b></a><button class="btn ol sm" id="lo" type="button" data-t>LOGOUT</button></div></div>
+</nav>
+<div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div>
+<button id="bg" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="page" id="home">
+<div class="hero ph" style="min-height:calc(100vh - 72px)"><div class="wrap">
+<h1 class="anim"><span data-t>YOUR FUTURE</span> <span style="color:#fff" data-t>STARTS HERE</span></h1>
+<p class="sub anim a2" data-t>Discover your potential, develop your skills and build your future with Light Academy.</p>
+<div class="bt anim a3"><a class="btn" href="#education" data-t>EXPLORE COLLEGE</a><a class="btn out" href="#about" data-t>LEARN MORE</a></div></div>
+<div class="loc" data-t>BISHKEK, KYRGYZSTAN — KOK-ZHAR</div></div>
+<div class="sec"><div class="wrap">
+<div class="two"><div class="rv"><span class="eyebrow" data-t>ABOUT LIGHT ACADEMY</span><h2 data-t>MORE THAN JUST EDUCATION</h2><span class="bar"></span>
+<p data-t>Light Academy is a place where knowledge meets practice. We create an educational environment that helps students grow, discover their abilities and gain skills for real life.</p>
+<a class="btn" href="#about" data-t>LEARN MORE</a></div>
+<div class="ph rv" style="--a:#268447;--b:#14502b"></div></div></div></div>
+<div class="sec alt"><div class="wrap"><div class="rv"><span class="eyebrow" data-t>WHY CHOOSE US</span><h2 data-t>WHY LIGHT ACADEMY</h2><span class="bar"></span></div>
+<div class="grid g4" id="why"></div></div></div>
+</section>
+
+<section class="page" id="about" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>ABOUT US</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>MORE THAN JUST EDUCATION</h1><span class="bar"></span></div></div>
+<div class="sec"><div class="wrap"><div class="two"><div class="rv">
+<p data-t>At Light Academy, education is more than lectures. It is an environment for the development of students, for gaining knowledge and for building practical skills.</p>
+<p data-t>We support curiosity, teamwork and personal growth, so every student can move confidently towards their goals.</p></div>
+<div class="ph rv" style="--a:#2f9a55;--b:#16572e"></div></div>
+<div class="grid g3 mv" style="margin-top:50px"><div class="card rv"><h3 data-t>Our Mission</h3><p data-t>To give students quality education and the skills they need to succeed.</p></div>
+<div class="card rv"><h3 data-t>Our Vision</h3><p data-t>A modern educational community where every student can reveal their potential.</p></div>
+<div class="card rv"><h3 data-t>Our Values</h3><p data-t>Respect, curiosity, responsibility and teamwork.</p></div></div></div></div>
+</section>
+
+<section class="page" id="education" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>EDUCATION</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>OUR PROGRAMS</h1><span class="bar"></span>
+<p class="sub2" data-t>The programs below are DEMO examples. Real specialties will be added by the college.</p></div></div>
+<div class="sec"><div class="wrap"><div class="grid g2" id="edu"></div></div></div>
+</section>
+
+<section class="page" id="student-life" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>STUDENT LIFE</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>LIFE AT LIGHT ACADEMY</h1><span class="bar"></span></div></div>
+<div class="sec"><div class="wrap"><div class="mos" id="mos"></div>
+<p class="sub2" style="margin-top:18px;font-size:.85rem" data-t>Colored blocks are photo placeholders. Replace them with real photos of the college.</p></div></div>
+</section>
+
+<section class="page" id="gallery" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>GALLERY</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>PHOTO GALLERY</h1><span class="bar"></span></div></div>
+<div class="sec"><div class="wrap"><div class="flt" id="flt"></div><div class="gal" id="gal"></div></div></div>
+</section>
+
+<section class="page" id="admissions" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>ADMISSIONS</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>START YOUR JOURNEY WITH US</h1><span class="bar"></span>
+<p data-t>Your next chapter begins here. Discover the opportunities that await you at Light Academy.</p></div></div>
+<div class="sec"><div class="wrap"><div class="grid g4 steps" id="steps"></div>
+<div class="cta"><a class="btn o big" href="#contacts" data-t>CONTACT ADMISSIONS</a></div></div></div>
+</section>
+
+<section class="page" id="contacts" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>CONTACTS</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>GET IN TOUCH</h1><span class="bar"></span></div></div>
+<div class="sec"><div class="wrap cn">
+<div class="ci"><p><b data-t>ADDRESS</b><span data-t>Light Academy, Bishkek, Kyrgyzstan, Kok-Zhar</span></p>
+<p><b data-t>PHONE</b><span contenteditable="true" spellcheck="false">+996 XXX XXX XXX</span></p>
+<p><b data-t>EMAIL</b><span contenteditable="true" spellcheck="false">info@example.com</span></p>
+<p><b data-t>SOCIAL MEDIA</b><span contenteditable="true" spellcheck="false">@lightacademy</span></p>
+<p class="sub2" style="font-size:.85rem" data-t>Phone, email and social links are editable placeholders: click to change.</p></div>
+<form id="f" novalidate>
+<label><span data-t>Full Name</span><input name="n" autocomplete="name"><span class="er"></span></label>
+<label><span data-t>Email</span><input name="e" type="email" autocomplete="email"><span class="er"></span></label>
+<label><span data-t>Subject</span><input name="s"><span class="er"></span></label>
+<label><span data-t>Message</span><textarea name="m" rows="5"></textarea><span class="er"></span></label>
+<button class="btn" type="submit" data-t>SEND MESSAGE</button>
+<div id="ok" hidden data-t>The form is filled in correctly. Sending is not connected yet: this site has no server.</div></form>
+</div></div>
+</section>
+
+<section class="page" id="auth" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>ACCOUNT</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>WELCOME TO LIGHT ACADEMY</h1><span class="bar"></span></div></div>
+<div class="sec"><div class="wrap"><div class="auth"><div class="card">
+<div class="tabs"><button type="button" id="tLogin" class="on" data-t>Login</button><button type="button" id="tReg" data-t>Sign Up</button></div>
+<div id="am" class="msg" role="alert" hidden></div>
+<form id="fl" novalidate>
+<label><span data-t>Email or Username</span><input name="who" autocomplete="username"><span class="er"></span></label>
+<label><span data-t>Password</span><input name="pw" type="password" autocomplete="current-password"><span class="er"></span></label>
+<button class="btn" type="submit" data-t>LOGIN</button>
+<button class="lk" type="button" id="fp" data-t>Forgot password?</button></form>
+<form id="fr" novalidate hidden>
+<label><span data-t>Username</span><input name="un" autocomplete="username" data-ph="3–20 characters"><span class="er"></span></label>
+<label><span data-t>Email</span><input name="em" type="email" autocomplete="email"><span class="er"></span></label>
+<label><span data-t>Password</span><input name="p1" type="password" autocomplete="new-password" data-ph="At least 8 characters"><span class="er"></span></label>
+<label><span data-t>Confirm Password</span><input name="p2" type="password" autocomplete="new-password"><span class="er"></span></label>
+<button class="btn" type="submit" data-t>REGISTER</button></form>
+<form id="ff" novalidate hidden>
+<p class="sub2" data-t>Enter your email. In this demo no real email is sent.</p>
+<label><span data-t>Email</span><input name="fem" type="email" autocomplete="email"><span class="er"></span></label>
+<button class="btn" type="submit" data-t>RESET PASSWORD</button>
+<button class="lk" type="button" id="bk" data-t>Back to Login</button></form>
+<p class="sub2 note" data-t>Demo mode: accounts are stored only in this browser (localStorage). This is not real server authentication.</p>
+</div></div></div></div>
+</section>
+
+<section class="page" id="profile" hidden>
+<div class="pgh"><div class="wrap"><span class="eyebrow" data-t>ACCOUNT</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);color:var(--g)" data-t>MY PROFILE</h1><span class="bar"></span></div></div>
+<div class="sec"><div class="wrap"><div class="auth"><div class="card">
+<div class="pr"><span class="av big" id="pav"></span><div><h3 id="pn" style="margin:0 0 6px"></h3><span class="tag" data-t>DEMO ACCOUNT</span></div></div>
+<dl class="rows"><div><dt data-t>Username</dt><dd id="pu"></dd></div><div><dt data-t>Email</dt><dd id="pe"></dd></div><div><dt data-t>Account status</dt><dd data-t>Active</dd></div></dl>
+<button class="btn o" type="button" id="lo2" data-t>LOGOUT</button>
+<p class="sub2 note" data-t>Demo mode: accounts are stored only in this browser (localStorage). This is not real server authentication.</p>
+</div></div></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="grid">
+<div><a class="lg" href="#home" style="margin-bottom:12px"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#268447"/><path d="M12 26c3-9 9-13 17-14-1 9-5 15-14 16z" fill="#fff"/><circle cx="29" cy="11" r="4" fill="#F28C28"/></svg><b>LIGHT ACADEMY</b></a><p style="opacity:.8" data-t>A modern college in Bishkek where students gain knowledge, skills and confidence for the future.</p></div>
+<div><h4 data-t>QUICK LINKS</h4><a href="#about" data-t>About Us</a><a href="#education" data-t>Education</a><a href="#gallery" data-t>Gallery</a><a href="#admissions" data-t>Admissions</a></div>
+<div><h4 data-t>CONTACT INFORMATION</h4><a href="#contacts" data-t>Bishkek, Kyrgyzstan, Kok-Zhar</a><a href="#contacts">+996 XXX XXX XXX</a><a href="#contacts">info@example.com</a></div>
+<div><h4 data-t>SOCIAL MEDIA</h4><a href="#contacts">Instagram</a><a href="#contacts">Facebook</a><a href="#contacts">Telegram</a></div>
+</div><div class="cp">© 2026 Light Academy. <span data-t>All rights reserved.</span></div></div></footer>
+
+<button id="top" aria-label="Top">↑</button>
+<dialog id="md"><button class="x" aria-label="Close">×</button><div class="ph" id="mph"></div><div class="b"><span class="tag">DEMO</span><h3 id="mt"></h3><p id="mp"></p><a class="btn o sm" href="#contacts" id="mc"></a></div></dialog>
+<dialog id="lb"><button class="x" aria-label="Close">×</button><button class="nb" id="pv" style="left:-18px" aria-label="Prev">←</button><button class="nb" id="nx" style="right:-18px" aria-label="Next">→</button><div class="ph" id="lph"></div><div class="cap" id="lc"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RU={"Home":"Главная","About Us":"О нас","Education":"Обучение","Student Life":"Студенческая жизнь","Gallery":"Галерея","Admissions":"Поступление","Contacts":"Контакты","APPLY NOW":"ПОДАТЬ ЗАЯВКУ",
+"YOUR FUTURE":"ТВОЁ БУДУЩЕЕ","STARTS HERE":"НАЧИНАЕТСЯ ЗДЕСЬ","Discover your potential, develop your skills and build your future with Light Academy.":"Раскрой свой потенциал, развивай навыки и строй будущее вместе с Light Academy.",
+"EXPLORE COLLEGE":"УЗНАТЬ О КОЛЛЕДЖЕ","LEARN MORE":"ПОДРОБНЕЕ","BISHKEK, KYRGYZSTAN — KOK-ZHAR":"БИШКЕК, КЫРГЫЗСТАН — КОК-ЖАР",
+"ABOUT LIGHT ACADEMY":"О LIGHT ACADEMY","MORE THAN JUST EDUCATION":"БОЛЬШЕ, ЧЕМ ПРОСТО ОБРАЗОВАНИЕ",
+"Light Academy is a place where knowledge meets practice. We create an educational environment that helps students grow, discover their abilities and gain skills for real life.":"Light Academy — место, где знания встречаются с практикой. Мы создаём образовательную среду, которая помогает студентам расти, раскрывать способности и получать навыки для реальной жизни.",
+"WHY CHOOSE US":"ПОЧЕМУ МЫ","WHY LIGHT ACADEMY":"ПОЧЕМУ LIGHT ACADEMY","ABOUT US":"О НАС",
+"At Light Academy, education is more than lectures. It is an environment for the development of students, for gaining knowledge and for building practical skills.":"В Light Academy обучение — это не только лекции. Это среда для развития студентов, получения знаний и формирования практических навыков.",
+"We support curiosity, teamwork and personal growth, so every student can move confidently towards their goals.":"Мы поддерживаем любознательность, командную работу и личный рост, чтобы каждый студент уверенно шёл к своим целям.",
+"Our Mission":"Наша миссия","Our Vision":"Наше видение","Our Values":"Наши ценности",
+"To give students quality education and the skills they need to succeed.":"Дать студентам качественное образование и навыки, необходимые для успеха.",
+"A modern educational community where every student can reveal their potential.":"Современное образовательное сообщество, где каждый студент может раскрыть свой потенциал.",
+"Respect, curiosity, responsibility and teamwork.":"Уважение, любознательность, ответственность и командная работа.",
+"MODERN EDUCATION":"СОВРЕМЕННОЕ ОБРАЗОВАНИЕ","A modern approach to learning.":"Современный подход к обучению.",
+"PERSONAL DEVELOPMENT":"ЛИЧНОСТНОЕ РАЗВИТИЕ","Growth of knowledge, abilities and skills.":"Развитие знаний, способностей и навыков.",
+"STUDENT COMMUNITY":"СТУДЕНЧЕСКОЕ СООБЩЕСТВО","Communication, cooperation and student life.":"Общение, сотрудничество и студенческая жизнь.",
+"FUTURE OPPORTUNITIES":"ВОЗМОЖНОСТИ В БУДУЩЕМ","Opportunities for further education and growth.":"Возможности для дальнейшего образования и развития.",
+"OUR PROGRAMS":"НАШИ НАПРАВЛЕНИЯ","The programs below are DEMO examples. Real specialties will be added by the college.":"Направления ниже — DEMO-примеры. Реальные специальности добавит колледж.",
+"Business & Management":"Бизнес и менеджмент","Information Technology":"Информационные технологии","Design & Creativity":"Дизайн и творчество","Languages & Communication":"Языки и коммуникации",
+"Demo example of a program about organization, planning and teamwork.":"Демонстрационный пример направления об организации, планировании и командной работе.",
+"Demo example of a program about digital skills and technology.":"Демонстрационный пример направления о цифровых навыках и технологиях.",
+"Demo example of a program about visual thinking and creative projects.":"Демонстрационный пример направления о визуальном мышлении и творческих проектах.",
+"Demo example of a program about foreign languages and communication.":"Демонстрационный пример направления об иностранных языках и общении.",
+"This is a placeholder description. The real curriculum, duration and requirements will be provided by Light Academy.":"Это описание-заглушка. Реальную программу, сроки и требования предоставит Light Academy.",
+"DETAILS":"ПОДРОБНЕЕ","Ask admissions":"Спросить в приёмной",
+"STUDENT LIFE":"СТУДЕНЧЕСКАЯ ЖИЗНЬ","LIFE AT LIGHT ACADEMY":"ЖИЗНЬ В LIGHT ACADEMY",
+"Campus Life":"Жизнь кампуса","Student Activities":"Студенческие активности","Events":"Мероприятия","Creativity":"Творчество","Teamwork":"Командная работа","Student Projects":"Студенческие проекты",
+"Everyday life in and around college.":"Повседневная жизнь в колледже и рядом с ним.","Clubs, interests and new friends.":"Клубы, интересы и новые друзья.","Meetings, celebrations and shared moments.":"Встречи, праздники и яркие моменты.","Space for ideas and self-expression.":"Пространство для идей и самовыражения.","Achieving goals together.":"Достигаем целей вместе.","Practice turned into results.":"Практика, превращённая в результат.",
+"Colored blocks are photo placeholders. Replace them with real photos of the college.":"Цветные блоки — заглушки для фото. Замените их настоящими фотографиями колледжа.",
+"GALLERY":"ГАЛЕРЕЯ","PHOTO GALLERY":"ФОТОГАЛЕРЕЯ","All":"Все","College":"Колледж","Students":"Студенты","Activities":"Активности",
+"ADMISSIONS":"ПОСТУПЛЕНИЕ","START YOUR JOURNEY WITH US":"НАЧНИ СВОЙ ПУТЬ С НАМИ","Your next chapter begins here. Discover the opportunities that await you at Light Academy.":"Здесь начинается твоя новая глава. Узнай, какие возможности ждут тебя в Light Academy.",
+"EXPLORE PROGRAMS":"ИЗУЧИ НАПРАВЛЕНИЯ","LEARN ABOUT REQUIREMENTS":"УЗНАЙ О ТРЕБОВАНИЯХ","CONTACT ADMISSIONS":"СВЯЖИСЬ С ПРИЁМНОЙ КОМИССИЕЙ","BEGIN YOUR JOURNEY":"НАЧНИ СВОЙ ПУТЬ",
+"CONTACTS":"КОНТАКТЫ","GET IN TOUCH":"СВЯЖИТЕСЬ С НАМИ","ADDRESS":"АДРЕС","PHONE":"ТЕЛЕФОН","EMAIL":"ЭЛ. ПОЧТА","SOCIAL MEDIA":"СОЦСЕТИ",
+"Light Academy, Bishkek, Kyrgyzstan, Kok-Zhar":"Light Academy, Бишкек, Кыргызстан, Кок-Жар","Phone, email and social links are editable placeholders: click to change.":"Телефон, почта и соцсети — редактируемые поля-заглушки: нажмите, чтобы изменить.",
+"Full Name":"Полное имя","Email":"Эл. почта","Subject":"Тема","Message":"Сообщение","SEND MESSAGE":"ОТПРАВИТЬ СООБЩЕНИЕ",
+"The form is filled in correctly. Sending is not connected yet: this site has no server.":"Форма заполнена верно. Отправка пока не подключена: у сайта нет сервера.",
+"Enter your name (2+ characters)":"Введите имя (минимум 2 символа)","Enter a valid email":"Введите корректный email","Enter a subject":"Укажите тему","Message must be at least 10 characters":"Сообщение — минимум 10 символов",
+"A modern college in Bishkek where students gain knowledge, skills and confidence for the future.":"Современный колледж в Бишкеке, где студенты получают знания, навыки и уверенность в будущем.",
+"QUICK LINKS":"БЫСТРЫЕ ССЫЛКИ","CONTACT INFORMATION":"КОНТАКТЫ","Bishkek, Kyrgyzstan, Kok-Zhar":"Бишкек, Кыргызстан, Кок-Жар","All rights reserved.":"Все права защищены."};
+let lang="en";const t=s=>lang=="ru"&&RU[s]||s;
+function setLang(l){lang=l;document.documentElement.lang=l;
+$$("[data-t]").forEach(e=>{e.dataset.en??=e.textContent.trim();e.textContent=t(e.dataset.en)});
+$$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));onLang()}
+$$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const sp=(k,c)=>`<span data-t>${k}</span>`;
+function art(k){const w="#fff",o="#F28C28";let s="";
+if(k=="College")s=`<circle cx="320" cy="60" r="34" fill="${o}"/><rect x="80" y="120" width="240" height="140" fill="${w}" fill-opacity=".9"/><polygon points="70,120 200,62 330,120" fill="${w}"/><rect x="180" y="190" width="40" height="70" fill="#268447"/>${[100,140,240,280].map(x=>`<rect x="${x}" y="145" width="22" height="30" fill="#268447"/>`).join("")}<rect x="0" y="260" width="400" height="40" fill="#000" fill-opacity=".2"/>`;
+else if(k=="Education")s=`<rect x="70" y="50" width="260" height="130" rx="8" fill="${w}" fill-opacity=".92"/><path d="M100 90h120M100 115h180M100 140h90" stroke="#268447" stroke-width="8" stroke-linecap="round"/><circle cx="290" cy="95" r="14" fill="${o}"/><rect x="60" y="215" width="280" height="14" rx="5" fill="${w}"/><rect x="100" y="190" width="60" height="25" fill="${o}"/><rect x="170" y="196" width="50" height="19" fill="${w}" fill-opacity=".85"/>`;
+else if(k=="Students")s=[110,200,290].map((x,i)=>`<circle cx="${x}" cy="${120+i%2*10}" r="30" fill="${i==1?o:w}"/><path d="M${x-45} 260q0-85 45-85t45 85z" fill="${i==1?o:w}" fill-opacity=".92"/>`).join("");
+else s=`<circle cx="200" cy="140" r="70" fill="none" stroke="${w}" stroke-width="10"/><path d="M200 85l16 34 37 5-27 26 7 37-33-18-33 18 7-37-27-26 37-5z" fill="${o}"/><circle cx="70" cy="70" r="14" fill="${w}"/><circle cx="340" cy="230" r="18" fill="${w}" fill-opacity=".8"/>`;
+return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
+// Why
+$("#why").innerHTML=[["MODERN EDUCATION","A modern approach to learning."],["PERSONAL DEVELOPMENT","Growth of knowledge, abilities and skills."],["STUDENT COMMUNITY","Communication, cooperation and student life."],["FUTURE OPPORTUNITIES","Opportunities for further education and growth."]]
+.map((c,i)=>`<div class="card rv"><div class="num">0${i+1}</div><h3 data-t>${c[0]}</h3><p class="sub2" data-t>${c[1]}</p></div>`).join("");
+// Steps
+$("#steps").innerHTML=["EXPLORE PROGRAMS","LEARN ABOUT REQUIREMENTS","CONTACT ADMISSIONS","BEGIN YOUR JOURNEY"].map((s,i)=>`<div class="card rv"><span class="big">0${i+1}</span><h3 data-t>${s}</h3></div>`).join("");
+// Education
+const ED=[["Business & Management","Demo example of a program about organization, planning and teamwork.","#268447","#14502b"],["Information Technology","Demo example of a program about digital skills and technology.","#1f7a3f","#0f3a20"],["Design & Creativity","Demo example of a program about visual thinking and creative projects.","#d9791a","#8f4a0b"],["Languages & Communication","Demo example of a program about foreign languages and communication.","#2f9a55","#17602f"]];
+$("#edu").innerHTML=ED.map((e,i)=>`<div class="card ec rv"><div class="ph" style="--a:${e[2]};--b:${e[3]}"></div><div class="b"><span class="tag">DEMO</span><h3 data-t>${e[0]}</h3><p class="sub2" data-t>${e[1]}</p><button class="btn sm" data-i="${i}" data-t>DETAILS</button></div></div>`).join("");
+$$("#edu button").forEach(b=>b.onclick=()=>{const e=ED[b.dataset.i];$("#mph").style.cssText=`--a:${e[2]};--b:${e[3]}`;$("#mt").textContent=t(e[0]);$("#mp").textContent=t(e[1])+" "+t("This is a placeholder description. The real curriculum, duration and requirements will be provided by Light Academy.");$("#mc").textContent=t("Ask admissions");$("#md").showModal()});
+// Student life
+const SL=[["Campus Life","Everyday life in and around college.","s2 r2","#268447","#0f3a20"],["Student Activities","Clubs, interests and new friends.","","#d9791a","#8f4a0b"],["Events","Meetings, celebrations and shared moments.","","#2f9a55","#17602f"],["Creativity","Space for ideas and self-expression.","s2","#1f6e3b","#0f3a20"],["Teamwork","Achieving goals together.","","#3a8f58","#1a5c32"],["Student Projects","Practice turned into results.","","#e08a2c","#9a540e"]];
+$("#mos").innerHTML=SL.map((s,i)=>`<div class="t ph rv ${s[2]}" style="--a:${s[3]};--b:${s[4]}">${art(["College","Students","Activities","Education","Students","Education"][i])}<h3 data-t>${s[0]}</h3><p data-t>${s[1]}</p></div>`).join("");
+// Gallery
+const C=["College","Education","Students","Activities"],P=[["#268447","#0f3a20"],["#d9791a","#8f4a0b"],["#2f9a55","#17602f"],["#1f6e3b","#0f3a20"]];
+const GI=[[0,"w2 h2"],[1,""],[2,""],[3,"w2"],[0,""],[2,"h2"],[1,"w2"],[3,""],[2,""],[0,"w2"]].map((g,i)=>({c:C[g[0]],z:g[1],p:P[(g[0]+i)%4],n:i+1}));
+let cur="All",vis=[],li=0;
+$("#flt").innerHTML=["All",...C].map(c=>`<button data-c="${c}" data-t class="${c=="All"?"on":""}">${c}</button>`).join("");
+$("#gal").innerHTML=GI.map((g,i)=>`<button class="gi ph ${g.z}" data-i="${i}" style="--a:${g.p[0]};--b:${g.p[1]}">${art(g.c)}<span data-t>${g.c}</span></button>`).join("");
+$$("#flt button").forEach(b=>b.onclick=()=>{cur=b.dataset.c;$$("#flt button").forEach(x=>x.classList.toggle("on",x==b));$$(".gi").forEach(g=>g.classList.toggle("hide",cur!="All"&&GI[g.dataset.i].c!=cur))});
+function show(){const g=GI[vis[li]];$("#lph").style.cssText=`--a:${g.p[0]};--b:${g.p[1]}`;$("#lph").innerHTML=art(g.c);$("#lc").textContent=t(g.c)+" · 0"+g.n+" ("+(li+1)+"/"+vis.length+")"}
+$$(".gi").forEach(b=>b.onclick=()=>{vis=GI.map((g,i)=>i).filter(i=>cur=="All"||GI[i].c==cur);li=vis.indexOf(+b.dataset.i);show();$("#lb").showModal()});
+const mv=d=>{li=(li+d+vis.length)%vis.length;show()};$("#pv").onclick=()=>mv(-1);$("#nx").onclick=()=>mv(1);
+addEventListener("keydown",e=>{if($("#lb").open){if(e.key=="ArrowLeft")mv(-1);if(e.key=="ArrowRight")mv(1)}});
+$$("dialog").forEach(d=>{d.onclick=e=>{if(e.target==d)d.close()};d.querySelector(".x").onclick=()=>d.close()});
+$("#mc").onclick=()=>$("#md").close();
+// Form
+$("#f").onsubmit=e=>{e.preventDefault();const f=e.target,v=[
+[f.n.value.trim().length>=2,"Enter your name (2+ characters)"],
+[/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.e.value.trim()),"Enter a valid email"],
+[f.s.value.trim().length>0,"Enter a subject"],
+[f.m.value.trim().length>=10,"Message must be at least 10 characters"]];
+const er=$$("#f .er");let ok=true;v.forEach((x,i)=>{er[i].textContent=x[0]?"":t(x[1]);if(!x[0])ok=false});
+$("#ok").hidden=!ok;if(ok)f.reset()};
+// Router
+const names={home:"Home",about:"About Us",education:"Education","student-life":"Student Life",gallery:"Gallery",admissions:"Admissions",contacts:"Contacts",auth:"Login / Sign Up",profile:"Profile"};
+function route(){let h=location.hash.slice(1);if(!names[h])h="home";h=guard(h);
+$$(".page").forEach(p=>p.hidden=p.id!=h);
+$$("#nav a.l").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+h));
+$("#nav").classList.remove("open");$("#bg").classList.remove("open");
+document.title="Light Academy — "+names[h];scrollTo({top:0,behavior:"instant"});setTimeout(scan,60)}
+addEventListener("hashchange",route);
+$("#bg").onclick=()=>{$("#nav").classList.toggle("open");$("#bg").classList.toggle("open")};
+// ===== Auth (DEMO: runs only in this browser, NOT real server authentication) =====
+Object.assign(RU,{"LOGIN / SIGN UP":"ВХОД / РЕГИСТРАЦИЯ","LOGOUT":"ВЫЙТИ","ACCOUNT":"АККАУНТ","WELCOME TO LIGHT ACADEMY":"ДОБРО ПОЖАЛОВАТЬ В LIGHT ACADEMY","MY PROFILE":"МОЙ ПРОФИЛЬ",
+"Login":"Вход","Sign Up":"Регистрация","LOGIN":"ВОЙТИ","REGISTER":"ЗАРЕГИСТРИРОВАТЬСЯ","Email or Username":"Эл. почта или имя пользователя","Username":"Имя пользователя","Password":"Пароль","Confirm Password":"Подтвердите пароль",
+"Forgot password?":"Забыли пароль?","RESET PASSWORD":"СБРОСИТЬ ПАРОЛЬ","Back to Login":"Назад ко входу","Enter your email. In this demo no real email is sent.":"Введите email. В демо-версии письмо на самом деле не отправляется.",
+"Demo mode: accounts are stored only in this browser (localStorage). This is not real server authentication.":"Демо-режим: аккаунты хранятся только в этом браузере (localStorage). Это не настоящая серверная авторизация.",
+"DEMO ACCOUNT":"ДЕМО-АККАУНТ","Account status":"Статус аккаунта","Active":"Активен","3–20 characters":"3–20 символов","At least 8 characters":"Минимум 8 символов",
+"Enter your email or username":"Введите email или имя пользователя","Enter your password":"Введите пароль","Username: 3–20 letters, digits, _ . -":"Имя пользователя: 3–20 букв, цифр или символов _ . -",
+"Password must be at least 8 characters":"Пароль — минимум 8 символов","Passwords do not match":"Пароли не совпадают","This username is already taken":"Это имя пользователя уже занято","This email is already registered":"Этот email уже зарегистрирован",
+"Account created! You can now log in.":"Аккаунт создан! Теперь вы можете войти.","Incorrect email/username or password":"Неверный email/имя пользователя или пароль",
+"Demo: no email was sent. On a real server, a reset link would go to this address.":"Демо: письмо не отправлено. На настоящем сервере ссылка для сброса пришла бы на этот адрес.",
+"Something went wrong. Please try again.":"Что-то пошло не так. Попробуйте ещё раз.","This browser blocks secure password hashing. Open the page in a modern browser (file://, https:// or localhost).":"Этот браузер блокирует безопасное хеширование паролей. Откройте страницу в современном браузере (file://, https:// или localhost)."});
+// Data layer. To use a real backend, replace the bodies of these four methods with fetch() calls
+// (POST /api/register, POST /api/login, POST /api/logout, GET /api/me). The UI below only uses this interface.
+const Auth=(()=>{
+const K={users:"la_users",sess:"la_session"},mem={},cs=window.crypto&&crypto.subtle;
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]??null}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+async function hash(pw,salt){if(!cs)throw 0; // passwords are never stored: only a salted PBKDF2-SHA256 hash
+const key=await cs.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+return b64(await cs.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:100000},key,256))}
+return{secure:!!cs,
+async register(name,email,pw){const salt=b64(crypto.getRandomValues(new Uint8Array(16))),h=await hash(pw,salt);
+ const us=get(K.users)||[],n=name.toLowerCase(),e=email.toLowerCase();
+ if(us.some(u=>u.n==n))return{err:"This username is already taken"};
+ if(us.some(u=>u.e==e))return{err:"This email is already registered"};
+ us.push({name,n,email,e,salt,hash:h,created:Date.now()});set(K.users,us);return{ok:true}},
+async login(id,pw){const q=id.toLowerCase(),u=(get(K.users)||[]).find(x=>x.n==q||x.e==q);
+ if(!u||await hash(pw,u.salt)!==u.hash)return{err:"Incorrect email/username or password"};
+ set(K.sess,{n:u.n});return{ok:true}},
+logout(){try{localStorage.removeItem(K.sess)}catch(e){}delete mem[K.sess]},
+user(){const s=get(K.sess);return s&&(get(K.users)||[]).find(u=>u.n==s.n)||null}}})();
+// UI
+const UN=/^[\p{L}\p{N}_.-]{3,20}$/u,EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function say(k,type){const m=$("#am");m.hidden=!k;m.dataset.k=k||"";m.textContent=k?t(k):"";m.className="msg "+(type||"")}
+function chk(f,rules){let ok=true;rules.forEach(([n,v,k])=>{const e=f[n].closest("label").querySelector(".er");e.dataset.k=v?"":k;e.textContent=v?"":t(k);if(!v)ok=false});return ok}
+async function go(f,p){const b=f.querySelector(".btn");b.disabled=true;
+try{return await p}catch(e){return{err:Auth.secure?"Something went wrong. Please try again.":"This browser blocks secure password hashing. Open the page in a modern browser (file://, https:// or localhost)."}}finally{b.disabled=false}}
+function sw(m){["fl","fr","ff"].forEach(i=>$("#"+i).hidden=i!=m);$(".tabs").hidden=m=="ff";
+$("#tLogin").classList.toggle("on",m=="fl");$("#tReg").classList.toggle("on",m=="fr");
+$$("#auth .er").forEach(e=>{e.textContent="";e.dataset.k=""});say("")}
+function renderAcct(){const u=Auth.user();$("#guest").hidden=!!u;$("#member").hidden=!u;if(!u)return;
+$("#av").textContent=$("#pav").textContent=[...u.name][0].toUpperCase();
+$("#un").textContent=$("#pn").textContent=$("#pu").textContent=u.name;$("#pe").textContent=u.email}
+function guard(h){const u=Auth.user(),g=h=="profile"&&!u?"auth":h=="auth"&&u?"profile":h;if(g!=h)history.replaceState(null,"","#"+g);return g}
+function onLang(){$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));$$("#auth [data-k]").forEach(e=>e.textContent=t(e.dataset.k))}
+function out(){Auth.logout();renderAcct();if(location.hash=="#profile")location.hash="#home"}
+$("#tLogin").onclick=$("#bk").onclick=()=>sw("fl");$("#tReg").onclick=()=>sw("fr");$("#fp").onclick=()=>sw("ff");
+$("#lo").onclick=$("#lo2").onclick=out;
+$("#fl").onsubmit=async e=>{e.preventDefault();const f=e.target,w=f.who.value.trim();
+if(!chk(f,[["who",!!w,"Enter your email or username"],["pw",!!f.pw.value,"Enter your password"]]))return;
+say("");const r=await go(f,Auth.login(w,f.pw.value));
+if(r.err)return say(r.err,"err");
+f.reset();renderAcct();location.hash="#profile"};
+$("#fr").onsubmit=async e=>{e.preventDefault();const f=e.target,u=f.un.value.trim(),m=f.em.value.trim(),p=f.p1.value;
+if(!chk(f,[["un",UN.test(u),"Username: 3–20 letters, digits, _ . -"],["em",EM.test(m),"Enter a valid email"],["p1",p.length>=8,"Password must be at least 8 characters"],["p2",p==f.p2.value,"Passwords do not match"]]))return;
+say("");const r=await go(f,Auth.register(u,m,p));
+if(r.err)return say(r.err,"err");
+f.reset();sw("fl");$("#fl").who.value=u;say("Account created! You can now log in.","ok")};
+$("#ff").onsubmit=e=>{e.preventDefault();const f=e.target;
+if(!chk(f,[["fem",EM.test(f.fem.value.trim()),"Enter a valid email"]]))return;
+say("Demo: no email was sent. On a real server, a reset link would go to this address.","ok");f.reset()};
+addEventListener("storage",e=>{if(e.key==null||e.key=="la_session"){renderAcct();route()}});
+renderAcct();
+// Reveal, progress, top
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+function scan(){$$(".rv:not(.in)").forEach(e=>io.observe(e))}
+const tp=$("#top");tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+addEventListener("scroll",()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;$("#prog").style.width=(m>0?scrollY/m*100:0)+"%";tp.classList.toggle("show",scrollY>500)},{passive:true});
+$$(".hero,.two .ph").forEach((e,i)=>e.insertAdjacentHTML("afterbegin",art(["College","Education","Students"][i%3])));
+$$(".ec .ph").forEach((e,i)=>e.insertAdjacentHTML("afterbegin",art(["Education","Education","Activities","Students"][i])));
+setLang("en");route();
+</script>
+</body>
+</html>
